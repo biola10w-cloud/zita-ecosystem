@@ -1,0 +1,19 @@
+services:
+  merchant-postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: merchant_app
+      POSTGRES_USER: merchant_app
+      POSTGRES_PASSWORD: local-dev-only
+    ports:
+      - "5434:5432"
+    volumes:
+      - merchant-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U merchant_app -d merchant_app"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  merchant-postgres-data:
