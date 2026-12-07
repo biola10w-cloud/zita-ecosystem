@@ -4,16 +4,13 @@ This is a separate Flutter merchant app shell. It uses English and NGN, talks to
 
 ## Flutter platform setup
 
-The Flutter/Dart SDK is not installed in the current workspace, so Android/iOS platform wrappers and a compiled APK cannot be generated here. Install Flutter 3.24 or newer, then generate platform scaffolding in a temporary directory and copy the platform folders into this project:
+Android and iOS wrappers are generated for this app. The Android application ID is `ng.tapdesk.tapdesk_merchant`; the iOS bundle ID is `ng.tapdesk.tapdeskMerchant`. Resolve packages from this directory with:
 
 ```powershell
-flutter create --platforms android,ios --project-name tapdesk_merchant --org ng.tapdesk ..\mobile_platform_template
-Copy-Item ..\mobile_platform_template\android .\android -Recurse
-Copy-Item ..\mobile_platform_template\ios .\ios -Recurse
 flutter pub get
 ```
 
-The safe, not-configured native handlers are provided under `platform-bridge-templates/`. Copy the relevant `MainActivity.kt` or `AppDelegate.swift` into the generated platform project if you want the channel to return an explicit unavailable result. The app already treats a missing plugin as unavailable.
+Wrappers were generated with Flutter 3.50.2. The SDK used for that setup was temporary and is not included in this repository; install Flutter 3.50 or newer to continue local development. Android compilation also needs the Android SDK. iOS compilation needs macOS and Xcode. No payment SDK is included. The app treats a missing native payment bridge as unavailable, and safe placeholder handlers are provided under `platform-bridge-templates/`.
 
 Use the API URL for your backend when running on a device. Android emulators can use `http://10.0.2.2:4100`; iOS simulators can use `http://127.0.0.1:4100`. For any non-local build, use an HTTPS API endpoint:
 
